@@ -1,0 +1,63 @@
+index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Motivation Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>🔥 Motivation Generator</h1>
+    <p id="quote">Click the button to get motivated</p>
+    <button onclick="generateQuote()">Get Motivation</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+🎨 style.css
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #1e1e2f, #3a3a5a);
+  color: white;
+  text-align: center;
+  padding-top: 100px;
+}
+
+.container {
+  background: rgba(255,255,255,0.1);
+  padding: 30px;
+  border-radius: 15px;
+  display: inline-block;
+}
+
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover {
+  background-color: #ddd;
+}
+⚙️ script.js
+const quotes = [
+  "Success doesn’t come to you, you go to it.",
+  "Discipline beats motivation every time.",
+  "Small progress is still progress.",
+  "You either win or you learn.",
+  "Don’t stop until you’re proud.",
+  "Hard work beats talent when talent doesn’t work hard.",
+  "Your future is created by what you do today."
+];
+
+function generateQuote() {
+  const randomIndex = Math.floor(Math.random() * quotes.length);
+  const quoteElement = document.getElementById("quote");
+  quoteElement.textContent = quotes[randomIndex];
+}
